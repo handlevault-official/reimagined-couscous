@@ -7,3 +7,68 @@ Thumbs.db
 node_modules/
 *.log
 EOF
+
+cat << 'EOF' > README.md
+# Crab Bucket Climb: Kuting Edition 🐱🦀
+
+Comedy stress-break browser game where a climbing kitten dodges pull-down crabs, earns **Akyat Pts** (or **Ipon / Benta / Angat / Pasa / Tapos Pts** depending on your chosen goal), and takes breathers along the way.
+
+## Features
+- **Quick Stress-Break Gameplay:** Tap/click or use arrow keys (`◀` / `▶`) to switch walls, hold **Sprint** for faster climbs and higher points, or hold **Huminga** to pause and avoid pulls.
+- **Dynamic Goal & Points Label:** Choose what you're climbing toward (*Pangarap, Ipon, Negosyo, Promotion, Board Exam, Diploma*) and what's pulling you down—saved locally on your device only (`localStorage`).
+- **Low-Noise & Privacy-First:** No login, no server-side user data, and no comment sections (`no-comments.html`).
+
+## Support
+- Ko-fi: https://ko-fi.com/handlevaultofficial
+EOF
+
+cat << 'EOF' > no-comments.html
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Comments Disabled — Crab Bucket Climb</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #160f1f;
+    color: #fff6e8;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 20px;
+    text-align: center;
+  }
+  .card {
+    max-width: 400px;
+    background: #241833;
+    border: 2px solid #3a2a52;
+    border-radius: 14px;
+    padding: 24px;
+  }
+  h1 { margin: 0 0 10px; font-size: 1.3rem; color: #ffb066; }
+  p { margin: 0 0 18px; color: #b9a9cf; line-height: 1.5; font-size: 0.95rem; }
+  a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #ffb066;
+    color: #2a1500;
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Walang Comment Section Dito 🐱</h1>
+    <p>Naka-disable ang comments para manatiling kalmado at stress-free ang laro. Balik na lang sa pag-akyat!</p>
+    <a href="./index.html">◀ Balik sa Laro</a>
+  </div>
+</body>
+</html>
+EOF
