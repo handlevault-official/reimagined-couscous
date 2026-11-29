@@ -9,7 +9,7 @@
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
 ![No Login](https://img.shields.io/badge/login-none-brightgreen)
 
-[☕ Support on Ko-fi](https://ko-fi.com/handlevaultofficial)
+[🌐 Open the App](https://handlevault-official.github.io/reimagined-couscous/) · [☕ Support on Ko-fi](https://ko-fi.com/handlevaultofficial)
 
 </div>
 
