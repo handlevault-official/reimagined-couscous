@@ -1,5 +1,5 @@
 cat << 'EOF' > README.md
-# Crab Bucket Climb: Kuting Edition 🐱🦀
+# Reimagined Couscous-Crab Bucket Climb: Kuting Edition 🐱🦀
 
 Comedy stress-break browser game where a climbing kitten dodges pull-down crabs, earns **Akyat Pts** (or **Ipon / Benta / Angat / Pasa / Tapos Pts** depending on your chosen goal), and takes breathers along the way.
 
