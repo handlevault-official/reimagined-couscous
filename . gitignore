@@ -1,0 +1,9 @@
+cat << 'EOF' > .gitignore
+.DS_Store
+Thumbs.db
+.vercel
+.env
+.env.*
+node_modules/
+*.log
+EOF
