@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Crab Bucket Climb: Kuting Edition</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241833'/%3E%3Cpolygon points='14,26 18,10 28,22' fill='%23ffb066'/%3E%3Cpolygon points='50,26 46,10 36,22' fill='%23ffb066'/%3E%3Ccircle cx='32' cy='34' r='18' fill='%23ffb066'/%3E%3Ccircle cx='25' cy='32' r='3' fill='%232a1500'/%3E%3Ccircle cx='39' cy='32' r='3' fill='%232a1500'/%3E%3Cpath d='M27 40 Q32 45 37 40' stroke='%232a1500' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23ff5a5f'/%3E%3C/svg%3E">
+<title>Crab Bucket Climb: Kuting Edition</title>
 <style>
 :root{--bg:#160f1f;--panel:#241833;--text:#fff6e8;--muted:#b9a9cf;--accent:#ffb066;--red:#ff5a5f;
   color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -15,30 +15,32 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 #app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px}
 #stage{position:relative;height:calc(100% - 122px);max-height:760px;aspect-ratio:9/14;max-width:100%}
 canvas{width:100%;height:100%;display:block;border-radius:14px;background:#000}
-#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;
-  background:rgba(22,15,31,.88);border-radius:14px}
-#ov.hide{display:none}
-#ov h1{margin:0;font-size:1.6rem;line-height:1.15;color:var(--accent)}
-#ov p{margin:0;color:var(--text);font-size:.98rem;line-height:1.45}
-#ov .small{color:var(--muted);font-size:.82rem}
-#ov .big{font-size:2.2rem;font-weight:800}
-button{font:inherit;color:var(--text);background:var(--panel);border:2px solid #3a2a52;border-radius:12px;padding:12px 16px;cursor:pointer;touch-action:none}
-button:active,button.on{background:var(--accent);color:#2a1500;border-color:var(--accent)}
-#play{background:var(--accent);color:#2a1500;border-color:var(--accent);font-weight:800;font-size:1.1rem;padding:14px 28px}
-#ctl{display:flex;gap:10px;width:min(100%,420px)}
-#ctl button{flex:1;font-size:1.05rem;font-weight:700}
-#ctl #sp,#ctl #br{flex:2}
-#ov{overflow-y:auto;justify-content:flex-start}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:11px;padding:20px;text-align:center;
+  background:rgba(22,15,31,.9);border-radius:14px;overflow-y:auto}
 #ov>:first-child{margin-top:auto}
 #ov>:last-child{margin-bottom:auto}
-#ov input{width:100%;max-width:300px;padding:9px 10px;border-radius:10px;border:2px solid #3a2a52;background:#160f1f;color:var(--text);font:inherit;font-size:.9rem;text-align:center;-webkit-user-select:text;user-select:text;touch-action:auto;outline:0}
+#ov.hide{display:none}
+#ov h1{margin:0;font-size:1.55rem;line-height:1.15;color:var(--accent)}
+#ov p{margin:0;color:var(--text);font-size:.95rem;line-height:1.45}
+#ov .small{color:var(--muted);font-size:.82rem}
+#ov .big{font-size:2.1rem;font-weight:800}
+button{font:inherit;color:var(--text);background:var(--panel);border:2px solid #3a2a52;border-radius:12px;padding:11px 15px;cursor:pointer;touch-action:none}
+button:active,button.on{background:var(--accent);color:#2a1500;border-color:var(--accent)}
+#play{background:var(--accent);color:#2a1500;border-color:var(--accent);font-weight:800;font-size:1.08rem;padding:13px 26px}
+#ctl{display:flex;gap:10px;width:min(100%,420px)}
+#ctl button{flex:1;font-size:1rem;font-weight:700}
+#ctl #sp,#ctl #br{flex:2}
+#ov input{width:100%;max-width:300px;padding:8px 10px;border-radius:10px;border:2px solid #3a2a52;background:#160f1f;color:var(--text);font:inherit;font-size:.88rem;text-align:center;-webkit-user-select:text;user-select:text;touch-action:auto;outline:0}
 #ov input:focus{border-color:var(--accent)}
-#pick{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+#pick{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.chip{padding:6px 11px;font-size:.85rem;border-radius:999px}
+.chip{padding:6px 11px;font-size:.83rem;border-radius:999px}
 .chip.sel{background:var(--accent);color:#2a1500;border-color:var(--accent)}
+.lang-row{display:flex;gap:6px;justify-content:center}
+.lang-btn{padding:5px 12px;font-size:.8rem;border-radius:999px}
+.lang-btn.sel{background:var(--accent);color:#2a1500;border-color:var(--accent);font-weight:700}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
-.kofi{color:#fff;background:#ff5e5b;border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:.9rem}
+.kofi{color:#fff;background:#ff5e5b;border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:.88rem}
 #help{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);padding:18px;z-index:5}
 #help.hide{display:none}
 #help .card{background:var(--panel);border-radius:14px;padding:18px;max-width:380px;line-height:1.45;font-size:.95rem}
@@ -52,50 +54,182 @@ button:active,button.on{background:var(--accent);color:#2a1500;border-color:var(
   <div id="stage">
     <canvas id="c" width="360" height="560"></canvas>
     <div id="ov">
+      <div class="lang-row">
+        <button type="button" class="lang-btn sel" id="langTL">Tagalog</button>
+        <button type="button" class="lang-btn" id="langEN">English</button>
+      </div>
       <h1 id="t">Crab Bucket Climb<br>Kuting Edition 🐱🦀</h1>
-      <p id="m">Umakyat ang kuting. Habang tumataas, may talangkang hihila pababa.<br><b>◀ ▶</b> lumipat ng pader. <b>Sprint</b> = mas mabilis at mas maraming points, pero mas madalas ang hila. <b>Huminga</b> (hold) = tumigil sandali at hindi ka mahihila. Bawat 50 m may <b>pahingahan</b>.</p><p class="small">Pampalipas-stress lang ito, hindi gamot o therapy.</p>
-      <div id="pick"><p class="small">Ano ang inaakyat mo?</p><div id="cl" class="chips"></div><input id="clIn" maxlength="20" placeholder="o i-type ang sarili mo" autocomplete="off"><p class="small">Ano ang humihila sa’yo?</p><div id="pl" class="chips"></div><input id="plIn" maxlength="20" placeholder="problema, hindi pangalan ng tao" autocomplete="off"></div>
+      <p id="m"></p>
+      <p class="small" id="disc"></p>
+      <div id="pick">
+        <p class="small" id="lblClimb"></p>
+        <div id="cl" class="chips"></div>
+        <input id="clIn" maxlength="20" autocomplete="off">
+        <p class="small" id="lblPull"></p>
+        <div id="pl" class="chips"></div>
+        <input id="plIn" maxlength="20" autocomplete="off">
+      </div>
       <p class="small" id="b"></p>
-      <button id="play">Simulan ▶</button>
-      <a class="kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">☕ Suportahan ang gumawa sa Ko-fi</a>
+      <button id="play"></button>
+      <a class="kofi" id="kofiLink" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener"></a>
     </div>
   </div>
-  <div id="ctl"><button id="L">◀</button><button id="sp">🚀 Sprint</button><button id="br">🌬 Huminga</button><button id="R">▶</button></div>
-  <button id="hp" class="link">Kailangan ng tulong?</button>
-  <div id="help" class="hide"><div class="card"><h2>Kailangan ng tulong?</h2><p>Pampalipas-stress lang ang laro. Hindi ito gamot o therapy.</p><p>Kung mabigat na ang nararamdaman mo, o iniisip mong saktan ang sarili mo, may kakausap sa’yo:</p><ul><li><b>911</b>: emergency</li><li><b>NCMH Crisis Hotline</b>: 1553 (landline, toll-free) · 0917-899-8727</li><li><b>Hopeline PH</b>: 0917-558-4673 · 2919 (Globe/TM, toll-free)</li></ul><p class="small">Maaaring magbago ang mga numero, kaya i-check ang doh.gov.ph. Hindi ka nag-iisa.</p><button id="hx">Sarado</button></div></div>
+  <div id="ctl">
+    <button id="L">◀</button>
+    <button id="sp"></button>
+    <button id="br"></button>
+    <button id="R">▶</button>
+  </div>
+  <button id="hp" class="link"></button>
+  <div id="help" class="hide">
+    <div class="card">
+      <h2 id="hTitle"></h2>
+      <p id="hDisc"></p>
+      <p id="hCrisis"></p>
+      <ul>
+        <li><b>911</b>: <span id="h911"></span></li>
+        <li><b>NCMH Crisis Hotline</b>: 1553 (landline, toll-free) · 0917-899-8727</li>
+        <li><b>Hopeline PH</b>: 0917-558-4673 · 2919 (Globe/TM, toll-free)</li>
+      </ul>
+      <p class="small" id="hNote"></p>
+      <button id="hx"></button>
+    </div>
+  </div>
 </div>
 <script>
 const cv = document.getElementById("c"), g = cv.getContext("2d");
 const W = 360, H = 560, LX = [105, 255], CY = 380;
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = t => String(t).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
-const BONK = ["Ay bawal umangat?!", "Sana all daw, sabay hila!", "Bakit ka nag-e-effort?", "Bonk! Balik sa ibaba!",
-  "Mag-relax ka lang daw dito!", "Kasama ka namin dito!", "Bawal mauna!", "Teka, saan ka pupunta?"];
-const DODGE = ["Hindi ka nahila!", "Iwas-talangka!", "Sana all nakaiwas!", "Nakalusot!", "Sayang, wala kang nahila!"];
-const SPRINT = ["Zoom zoom!", "Taas tayo!", "Delikado pero go!"];
-const LESSON = [
-  "Mas madaling manghila pababa kesa umangat — pero mas masarap umangat nang hindi nagpapa-hila. Laban ulit!",
-  "Hindi mo kontrolado ang humihila sa’yo, pero kontrolado mo kung titigil ka.",
-  "Mabagal na akyat, akyat pa rin. Ang sprint, pwede mong ulitin.",
-  "Ang talangka, hindi umaakyat. Ikaw, oo. Laban ulit!",
-  "Kapag may humila, hindi ibig sabihin mali ang direksyon mo.",
-  "Mas mabilis, mas mataas ang puntos — pero mas kailangan ng tamang timing.",
-  "Walang talo sa pahinga. Umakyat ka na, at pwede kang huminto.",
-  "Hindi mo kailangang talunin ang lahat ng humihila. Sapat nang huminga at umakyat ulit."
-];
+const I18N = {
+  tl: {
+    intro: "Umakyat ang kuting. Habang tumataas, may talangkang hihila pababa.<br><b>◀ ▶</b> lumipat ng pader. <b>Sprint</b> = mas mabilis at mas maraming points, pero mas madalas ang hila. <b>Huminga</b> (hold) = tumigil sandali at hindi ka mahihila. Bawat 50 m may <b>pahingahan</b>.",
+    disc: "Pampalipas-stress lang ito, hindi gamot o therapy.",
+    lblClimb: "Ano ang inaakyat mo?",
+    phClimb: "o i-type ang sarili mo",
+    lblPull: "Ano ang humihila sa’yo?",
+    phPull: "problema, hindi pangalan ng tao",
+    play: "Simulan ▶",
+    replay: "Laro ulit ▶",
+    kofi: "☕ Suportahan ang gumawa sa Ko-fi",
+    spBtn: "🚀 Sprint",
+    brBtn: "🌬 Huminga",
+    helpBtn: "Kailangan ng tulong?",
+    hTitle: "Kailangan ng tulong?",
+    hDisc: "Pampalipas-stress lang ang laro. Hindi ito gamot o therapy.",
+    hCrisis: "Kung mabigat na ang nararamdaman mo, o iniisip mong saktan ang sarili mo, may kakausap sa’yo:",
+    h911: "emergency",
+    hNote: "Maaaring magbago ang mga numero, kaya i-check ang doh.gov.ph. Hindi ka nag-iisa.",
+    hClose: "Sarado",
+    climbChips: ["Negosyo", "Promotion", "Ipon", "Board Exam", "Diploma", "Pangarap"],
+    pullChips: ["Pagod", "Utang", "Overthinking", "Self-doubt", "Deadline", "Bad day"],
+    defaultClimb: "Pangarap",
+    defaultPull: "Pagod",
+    bonk: ["Ay bawal umangat?!", "Sana all daw, sabay hila!", "Bakit ka nag-e-effort?", "Bonk! Balik sa ibaba!", "Mag-relax ka lang daw dito!", "Kasama ka namin dito!", "Bawal mauna!", "Teka, saan ka pupunta?"],
+    dodge: ["Hindi ka nahila!", "Iwas-talangka!", "Sana all nakaiwas!", "Nakalusot!", "Sayang, wala kang nahila!"],
+    sprint: ["Zoom zoom!", "Taas tayo!", "Delikado pero go!"],
+    lesson: [
+      "Mas madaling manghila pababa kesa umangat — pero mas masarap umangat nang hindi nagpapa-hila. Laban ulit!",
+      "Hindi mo kontrolado ang humihila sa’yo, pero kontrolado mo kung titigil ka.",
+      "Mabagal na akyat, akyat pa rin. Ang sprint, pwede mong ulitin.",
+      "Ang talangka, hindi umaakyat. Ikaw, oo. Laban ulit!",
+      "Kapag may humila, hindi ibig sabihin mali ang direksyon mo.",
+      "Mas mabilis, mas mataas ang puntos — pero mas kailangan ng tamang timing.",
+      "Walang talo sa pahinga. Umakyat ka na, at pwede kang huminto.",
+      "Hindi mo kailangang talunin ang lahat ng humihila. Sapat nang huminga at umakyat ulit."
+    ],
+    lvSay: ["", "May dalawang talangka na minsan!", "Ingat, may pekeng alarma!", "Lumilipat na sila ng pader!", "Si Mama Talangka! Huminga ka lang."],
+    restBanner: "Pahingahan 🌿 Walang talo sa pahinga.",
+    resumeBanner: "Tuloy ang akyat!",
+    fishGot: "Swerteng isda! 🐟",
+    fakeSay: "Pekeng alarma lang!",
+    shieldSay: "Sinalo ng isda ang hila! 🐟",
+    breatheSay: "Huminga ka. Hindi ka nahila.",
+    winTitle: "Rooftop na! 🏆🐱",
+    winBody: (sc, lbl, bestTag, climb) => '<span class="big">' + sc + '</span><br>' + esc(lbl) + bestTag + '<br><br>Narating mo ang taas papunta sa <b>' + esc(climb) + '</b>. Hindi mo kailangang talunin ang lahat ng humihila — sapat nang huminga at umakyat ulit.',
+    overTitle: "Game Over 🙀",
+    overBody: (sc, lbl, m, bestTag, pull, climb, les) => '<span class="big">' + sc + '</span><br>' + esc(lbl) + ' · ' + m + ' m' + bestTag + '<br><br>Ang humila sa’yo ngayon: <b>' + esc(pull) + '</b>. Pero umabot ka sa ' + m + ' m papunta sa <b>' + esc(climb) + '</b>.<br><br>' + les,
+    bestLine: (best, lbl, bestLv) => "Best: " + best + " " + lbl + " · Pinakamataas na level: " + bestLv,
+    bestShort: (best, lbl) => best ? "Best: " + best + " " + lbl : "",
+    newBest: " · 🏆 Bagong Best!",
+    lvPrefix: "Level "
+  },
+  en: {
+    intro: "Help the kitten climb up while dodging crabs trying to pull it down.<br><b>◀ ▶</b> switch walls. <b>Sprint</b> = faster climb & more points, but more pulls. <b>Breathe</b> (hold) = pause briefly & stay safe from pulls. Every 50 m is a <b>rest stop</b>.",
+    disc: "For light stress relief only — not medical care or therapy.",
+    lblClimb: "What are you climbing toward?",
+    phClimb: "or type your own goal",
+    lblPull: "What’s pulling you down?",
+    phPull: "challenge or stressor, not a person’s name",
+    play: "Start ▶",
+    replay: "Play Again ▶",
+    kofi: "☕ Support the creator on Ko-fi",
+    spBtn: "🚀 Sprint",
+    brBtn: "🌬 Breathe",
+    helpBtn: "Need support?",
+    hTitle: "Need support?",
+    hDisc: "This game is for light stress relief only, not medical care or therapy.",
+    hCrisis: "If things feel heavy or you have thoughts of self-harm, support is available:",
+    h911: "emergency",
+    hNote: "Hotlines can update — check doh.gov.ph or local resources. You’re not alone.",
+    hClose: "Close",
+    climbChips: ["Business", "Promotion", "Savings", "Board Exam", "Degree", "Dream"],
+    pullChips: ["Tiredness", "Debt", "Overthinking", "Self-doubt", "Deadlines", "Bad day"],
+    defaultClimb: "Dream",
+    defaultPull: "Tiredness",
+    bonk: ["No climbing allowed?!", "‘Must be nice’ — *yoink!*", "Why even try so hard?", "Bonk! Back down you go!", "Just chill down here!", "Stay in the bucket with us!", "No cutting in line!", "Where do you think you’re going?"],
+    dodge: ["Not today, crab!", "Smooth dodge!", "Slipped right past!", "Clean escape!", "Missed me!"],
+    sprint: ["Zoom zoom!", "Up we go!", "Risky but let’s go!"],
+    lesson: [
+      "Pulling down is easy — climbing without getting pulled back feels way better. Run it back!",
+      "You can’t control every pull, but you can control when you pause.",
+      "A slow climb is still a climb. You can always try another sprint.",
+      "Crabs don’t climb. You do. Try again!",
+      "Getting pulled back doesn’t mean your direction is wrong.",
+      "Faster climbs earn more points — and reward good timing.",
+      "Resting isn’t losing. You already climbed, and pausing is allowed.",
+      "You don’t have to beat every crab. Just breathe and climb again."
+    ],
+    lvSay: ["", "Two crabs sometimes now!", "Watch out for fake alarms!", "They’re switching walls!", "Mama Crab! Just breathe."],
+    restBanner: "Rest Stop 🌿 Pausing isn’t losing.",
+    resumeBanner: "Climb continues!",
+    fishGot: "Lucky fish! 🐟",
+    fakeSay: "Just a fake alarm!",
+    shieldSay: "Fish blocked the pull! 🐟",
+    breatheSay: "You breathed. No pull.",
+    winTitle: "Rooftop Reached! 🏆🐱",
+    winBody: (sc, lbl, bestTag, climb) => '<span class="big">' + sc + '</span><br>' + esc(lbl) + bestTag + '<br><br>You made it up toward <b>' + esc(climb) + '</b>. You don’t have to defeat every pull — just breathe and keep climbing.',
+    overTitle: "Game Over 🙀",
+    overBody: (sc, lbl, m, bestTag, pull, climb, les) => '<span class="big">' + sc + '</span><br>' + esc(lbl) + ' · ' + m + ' m' + bestTag + '<br><br>What pulled you down this run: <b>' + esc(pull) + '</b>. Still reached ' + m + ' m toward <b>' + esc(climb) + '</b>.<br><br>' + les,
+    bestLine: (best, lbl, bestLv) => "Best: " + best + " " + lbl + " · Highest level: " + bestLv,
+    bestShort: (best, lbl) => best ? "Best: " + best + " " + lbl : "",
+    newBest: " · 🏆 New Best!",
+    lvPrefix: "Level "
+  }
+};
 
-let s = null, best = 0, bestLv = 0, running = false, last = 0, climb = "Pangarap", pull = "Pagod";
-try { best = +localStorage.getItem("cbc-best") || 0; bestLv = +localStorage.getItem("cbc-lv") || 0; } catch (e) {}
+let lang = "tl", s = null, best = 0, bestLv = 0, running = false, last = 0;
+let climb = "Pangarap", pull = "Pagod";
+try {
+  best = +localStorage.getItem("cbc-best") || 0;
+  bestLv = +localStorage.getItem("cbc-lv") || 0;
+  lang = localStorage.getItem("cbc-lang") === "en" ? "en" : "tl";
+  climb = localStorage.getItem("cbc-climb") || I18N[lang].defaultClimb;
+  pull = localStorage.getItem("cbc-pull") || I18N[lang].defaultPull;
+} catch (e) {}
+
+const tx = () => I18N[lang];
 
 function ptsLabel(){
   const k = String(climb || "").toLowerCase();
-  if (k.includes("ipon") || k.includes("tipid") || k.includes("budget")) return "Ipon Pts";
-  if (k.includes("negosyo") || k.includes("benta") || k.includes(" raket") || k.startsWith("raket")) return "Benta Pts";
-  if (k.includes("promo") || k.includes("trabaho") || k.includes("career")) return "Angat Pts";
-  if (k.includes("board") || k.includes("exam") || k.includes("review")) return "Pasa Pts";
-  if (k.includes("diploma") || k.includes("grad") || k.includes("thesis")) return "Tapos Pts";
-  return "Akyat Pts";
+  if (k.includes("ipon") || k.includes("tipid") || k.includes("budget") || k.includes("sav")) return lang === "en" ? "Savings Pts" : "Ipon Pts";
+  if (k.includes("negosyo") || k.includes("benta") || k.includes("raket") || k.includes("busin") || k.includes("sales")) return lang === "en" ? "Sales Pts" : "Benta Pts";
+  if (k.includes("promo") || k.includes("trabaho") || k.includes("career") || k.includes("work")) return lang === "en" ? "Rise Pts" : "Angat Pts";
+  if (k.includes("board") || k.includes("exam") || k.includes("review") || k.includes("pass")) return lang === "en" ? "Pass Pts" : "Pasa Pts";
+  if (k.includes("diploma") || k.includes("grad") || k.includes("thesis") || k.includes("deg")) return lang === "en" ? "Done Pts" : "Tapos Pts";
+  return lang === "en" ? "Climb Pts" : "Akyat Pts";
 }
 
 const LV = [
@@ -105,7 +239,6 @@ const LV = [
   { n: "Traffic Jam", at: 1900, bg: "#3a2a2a", warn: 0.7 },
   { n: "Rooftop", at: 3000, bg: "#1f2a44", warn: 0.6 }
 ];
-const LVSAY = ["", "May dalawang talangka na minsan!", "Ingat, may pekeng alarma!", "Lumilipat na sila ng pader!", "Si Mama Talangka! Huminga ka lang."];
 
 function reset(){
   s = { h: 0, score: 0, lane: 0, x: LX[0], lives: 3, sprint: false, crabs: [], spawn: 1.4,
@@ -113,7 +246,12 @@ function reset(){
         br: false, breath: 100, rest: 0, nextRest: 500, banner: "", bannerT: 0, lv: 0, fish: [], fishT: 8, shield: 0 };
 }
 function say(t){ s.pop = t; s.popT = 1.4; }
-function bonk(){ return BONK.concat(["Si “" + pull + "” na naman!", "Hinihila ka ng " + pull + "…", pull + " muna? Sandali lang."]); }
+function bonk(){
+  const extra = lang === "en"
+    ? ["‘" + pull + "’ pulled again!", "Dragged by " + pull + "…", "A quick " + pull + " break?"]
+    : ["Si “" + pull + "” na naman!", "Hinihila ka ng " + pull + "…", pull + " muna? Sandali lang."];
+  return tx().bonk.concat(extra);
+}
 
 function spawnCrab(){
   const L = LV[s.lv], lane0 = Math.random() < .5 ? 0 : 1;
@@ -130,14 +268,14 @@ function update(dt){
   if (s.bannerT > 0) s.bannerT -= dt;
   if (s.br && s.breath > 0){ s.breath = Math.max(0, s.breath - 30 * dt); if (s.breath <= 0){ s.br = false; $("br").classList.remove("on"); } }
   else s.breath = Math.min(100, s.breath + 14 * dt);
-  if (s.rest > 0){ s.rest -= dt; s.crabs = []; if (s.rest <= 0){ s.banner = "Tuloy ang akyat!"; s.bannerT = 1.2; } }
-  else if (s.h >= s.nextRest){ s.nextRest += 500; s.rest = 5; s.crabs = []; s.lives = Math.min(3, s.lives + 1); s.score += 15; s.banner = "Pahingahan 🌿 Walang talo sa pahinga."; s.bannerT = 4; }
-  if (s.lv < LV.length - 1 && s.h >= LV[s.lv + 1].at){ s.lv++; s.banner = "Level " + (s.lv + 1) + ": " + LV[s.lv].n; s.bannerT = 2.6; say(LVSAY[s.lv]); }
+  if (s.rest > 0){ s.rest -= dt; s.crabs = []; if (s.rest <= 0){ s.banner = tx().resumeBanner; s.bannerT = 1.2; } }
+  else if (s.h >= s.nextRest){ s.nextRest += 500; s.rest = 5; s.crabs = []; s.lives = Math.min(3, s.lives + 1); s.score += 15; s.banner = tx().restBanner; s.bannerT = 4; }
+  if (s.lv < LV.length - 1 && s.h >= LV[s.lv + 1].at){ s.lv++; s.banner = tx().lvPrefix + (s.lv + 1) + ": " + LV[s.lv].n; s.bannerT = 2.6; say(tx().lvSay[s.lv] || ""); }
   s.fishT -= dt;
   if (s.fishT <= 0 && s.rest <= 0){ if (!s.shield) s.fish.push({ lane: Math.random() < .5 ? 0 : 1, y: -20 }); s.fishT = 10 + Math.random() * 6; }
   for (const f of s.fish){
     f.y += (s.rest > 0 || s.br ? 0 : (s.sprint ? 260 : 120)) * dt;
-    if (!f.got && Math.abs(f.y - CY) < 26 && Math.abs(s.x - LX[f.lane]) < 40){ f.got = true; s.shield = 1; say("Swerteng isda! 🐟"); }
+    if (!f.got && Math.abs(f.y - CY) < 26 && Math.abs(s.x - LX[f.lane]) < 40){ f.got = true; s.shield = 1; say(tx().fishGot); }
   }
   s.fish = s.fish.filter(f => !f.got && f.y < H + 30);
   for (const c of s.crabs){ if (c.sw && c.st === "warn" && c.t > c.w * 0.5){ c.lane = 1 - c.lane; c.sw = false; } }
@@ -154,19 +292,19 @@ function update(dt){
     c.t += dt;
     if (c.st === "warn" && c.t > c.w){
       c.st = "grab"; c.t = 0;
-      if (c.fake){ s.score += 2; say("Pekeng alarma lang!"); }
-      else if (s.shield > 0 && Math.abs(s.x - LX[c.lane]) < 40){ s.shield--; say("Sinalo ng isda ang hila! 🐟"); }
-      else if (s.br && s.breath > 0 && Math.abs(s.x - LX[c.lane]) < 40){ s.score += 5; say("Huminga ka. Hindi ka nahila."); }
+      if (c.fake){ s.score += 2; say(tx().fakeSay); }
+      else if (s.shield > 0 && Math.abs(s.x - LX[c.lane]) < 40){ s.shield--; say(tx().shieldSay); }
+      else if (s.br && s.breath > 0 && Math.abs(s.x - LX[c.lane]) < 40){ s.score += 5; say(tx().breatheSay); }
       else if (Math.abs(s.x - LX[c.lane]) < 40){
         s.lives--; s.hit = 0.7; s.shake = 0.4; s.score = Math.max(0, s.score - 12); say(pick(bonk()));
         if (s.lives <= 0) return end();
-      } else { s.score += 10; say(pick(DODGE)); }
+      } else { s.score += 10; say(pick(tx().dodge)); }
     } else if (c.st === "grab" && c.t > 0.5){ c.st = "gone"; }
   }
   s.crabs = s.crabs.filter(c => c.st !== "gone");
   if (s.popT > 0) s.popT -= dt;
   if (s.shake > 0) s.shake -= dt;
-  if (s.sprint && Math.random() < dt * 0.35) say(pick(SPRINT));
+  if (s.sprint && Math.random() < dt * 0.35) say(pick(tx().sprint));
 }
 
 function win(){
@@ -175,23 +313,22 @@ function win(){
   const sc = Math.floor(s.score + 100), isBest = sc > best;
   if (isBest){ best = sc; try { localStorage.setItem("cbc-best", best); } catch (e) {} }
   bestLv = LV.length; try { localStorage.setItem("cbc-lv", bestLv); } catch (e) {}
-  $("t").textContent = "Rooftop na! 🏆🐱";
-  $("m").innerHTML = '<span class="big">' + sc + '</span><br>' + esc(lbl) + (isBest ? " · 🏆 Bagong Best!" : "") + "<br><br>Narating mo ang taas papunta sa <b>" + esc(climb) + "</b>. Hindi mo kailangang talunin ang lahat ng humihila — sapat nang huminga at umakyat ulit.";
-  $("b").textContent = "Best: " + best + " " + lbl + " · Pinakamataas na level: " + bestLv;
-  $("play").textContent = "Laro ulit ▶";
+  $("t").textContent = tx().winTitle;
+  $("m").innerHTML = tx().winBody(sc, lbl, isBest ? tx().newBest : "", climb);
+  $("b").textContent = tx().bestLine(best, lbl, bestLv);
+  $("play").textContent = tx().replay;
   $("ov").classList.remove("hide");
 }
 function end(){
   running = false;
   const lbl = ptsLabel();
   if (s.lv + 1 > bestLv){ bestLv = s.lv + 1; try { localStorage.setItem("cbc-lv", bestLv); } catch (e) {} }
-  const sc = Math.floor(s.score);
-  const isBest = sc > best;
+  const sc = Math.floor(s.score), isBest = sc > best;
   if (isBest){ best = sc; try { localStorage.setItem("cbc-best", best); } catch (e) {} }
-  $("t").textContent = "Game Over 🙀";
-  $("m").innerHTML = '<span class="big">' + sc + '</span><br>' + esc(lbl) + ' · ' + Math.floor(s.h / 10) + ' m' + (isBest ? " · 🏆 Bagong Best!" : "") + "<br><br>Ang humila sa’yo ngayon: <b>" + esc(pull) + "</b>. Pero umabot ka sa " + Math.floor(s.h / 10) + " m papunta sa <b>" + esc(climb) + "</b>.<br><br>" + pick(LESSON);
-  $("b").textContent = "Best: " + best + " " + lbl + " · Pinakamataas na level: " + bestLv;
-  $("play").textContent = "Laro ulit ▶";
+  $("t").textContent = tx().overTitle;
+  $("m").innerHTML = tx().overBody(sc, lbl, Math.floor(s.h / 10), isBest ? tx().newBest : "", pull, climb, pick(tx().lesson));
+  $("b").textContent = tx().bestLine(best, lbl, bestLv);
+  $("play").textContent = tx().replay;
   $("ov").classList.remove("hide");
 }
 
@@ -274,7 +411,7 @@ function draw(){
   g.fillStyle = "#fff6e8"; g.font = "bold 20px system-ui"; g.textAlign = "left";
   g.fillText(Math.floor(s.score) + " " + ptsLabel(), 12, 28);
   g.font = "13px system-ui"; g.fillStyle = "#b9a9cf"; g.fillText("Lv " + (s.lv + 1) + " · " + Math.floor(s.h / 10) + " m · Best " + best, 12, 48);
-  if (s.shield){ g.font = "13px system-ui"; g.fillText("🐟 shield", 108, 64); }
+  if (s.shield){ g.font = "13px system-ui"; g.fillText(lang === "en" ? "🐟 shield" : "🐟 shield", 108, 64); }
   g.font = "20px system-ui"; g.textAlign = "right"; g.fillText("🐱".repeat(Math.max(0, s.lives)), W - 12, 28);
   g.restore();
 }
@@ -292,14 +429,66 @@ function lane(n){ if (s) s.lane = n; }
 function sprint(on){ if (s) s.sprint = on; $("sp").classList.toggle("on", on); }
 function breathe(on){ if (s) s.br = !!(on && running && s.breath > 5); $("br").classList.toggle("on", !!(s && s.br)); }
 
+function chips(id, list, get, set){
+  const box = $(id); box.innerHTML = "";
+  list.forEach(v => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.className = "chip" + (get() === v ? " sel" : "");
+    b.onclick = () => { set(v); $(id + "In").value = ""; applyUI(); };
+    box.appendChild(b);
+  });
+}
+
+function applyUI(){
+  const d = tx();
+  document.documentElement.lang = lang;
+  $("langTL").classList.toggle("sel", lang === "tl");
+  $("langEN").classList.toggle("sel", lang === "en");
+  $("m").innerHTML = d.intro;
+  $("disc").textContent = d.disc;
+  $("lblClimb").textContent = d.lblClimb;
+  $("clIn").placeholder = d.phClimb;
+  $("lblPull").textContent = d.lblPull;
+  $("plIn").placeholder = d.phPull;
+  $("play").textContent = d.play;
+  $("kofiLink").textContent = d.kofi;
+  $("sp").textContent = d.spBtn;
+  $("br").textContent = d.brBtn;
+  $("hp").textContent = d.helpBtn;
+  $("hTitle").textContent = d.hTitle;
+  $("hDisc").textContent = d.hDisc;
+  $("hCrisis").textContent = d.hCrisis;
+  $("h911").textContent = d.h911;
+  $("hNote").textContent = d.hNote;
+  $("hx").textContent = d.hClose;
+  $("b").textContent = d.bestShort(best, ptsLabel());
+  chips("cl", d.climbChips, () => climb, v => climb = v);
+  chips("pl", d.pullChips, () => pull, v => pull = v);
+  if (!running && s) draw();
+}
+
+function setLang(next){
+  lang = next === "en" ? "en" : "tl";
+  try { localStorage.setItem("cbc-lang", lang); } catch (e) {}
+  applyUI();
+}
+
+function readPicks(){
+  const a = $("clIn").value.trim().slice(0, 20), p = $("plIn").value.trim().slice(0, 20);
+  if (a) climb = a; if (p) pull = p;
+  try { localStorage.setItem("cbc-climb", climb); localStorage.setItem("cbc-pull", pull); } catch (e) {}
+}
+
+$("langTL").onclick = () => setLang("tl");
+$("langEN").onclick = () => setLang("en");
 $("play").onclick = start;
-$("b").textContent = best ? "Best: " + best + " " + ptsLabel() : "";
+
 const hold = (el, on, off) => { el.addEventListener("pointerdown", e => { e.preventDefault(); on(); }); ["pointerup", "pointerleave", "pointercancel"].forEach(n => el.addEventListener(n, off)); };
 $("L").addEventListener("pointerdown", e => { e.preventDefault(); lane(0); });
 $("R").addEventListener("pointerdown", e => { e.preventDefault(); lane(1); });
 hold($("sp"), () => sprint(true), () => sprint(false));
 hold($("br"), () => breathe(true), () => breathe(false));
 cv.addEventListener("pointerdown", e => { const r = cv.getBoundingClientRect(); lane((e.clientX - r.left) < r.width / 2 ? 0 : 1); });
+
 document.addEventListener("keydown", e => {
   if (e.target && e.target.tagName === "INPUT") return;
   const k = e.key;
@@ -310,30 +499,14 @@ document.addEventListener("keydown", e => {
   else if (k === "Enter" && !running) start();
 });
 document.addEventListener("keyup", e => { if (e.key === " " || e.key === "ArrowUp") sprint(false); if (e.key === "b" || e.key === "ArrowDown") breathe(false); });
-/* ===== Pagpili: inaakyat at humihila (nasa device lang) + tulong ===== */
-const CLIMB = ["Negosyo", "Promotion", "Ipon", "Board Exam", "Diploma", "Pangarap"];
-const PULL = ["Pagod", "Utang", "Overthinking", "Self-doubt", "Deadline", "Bad day"];
-const esc = t => String(t).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-try { climb = localStorage.getItem("cbc-climb") || climb; pull = localStorage.getItem("cbc-pull") || pull; } catch (e) {}
-function chips(id, list, get, set){
-  const box = $(id); box.innerHTML = "";
-  list.forEach(v => {
-    const b = document.createElement("button"); b.textContent = v; b.className = "chip" + (get() === v ? " sel" : "");
-    b.onclick = () => { set(v); $(id + "In").value = ""; chips(id, list, get, set); $("b").textContent = best ? "Best: " + best + " " + ptsLabel() : ""; };
-    box.appendChild(b);
-  });
-}
-function drawChips(){ chips("cl", CLIMB, () => climb, v => climb = v); chips("pl", PULL, () => pull, v => pull = v); }
-function readPicks(){
-  const a = $("clIn").value.trim().slice(0, 20), p = $("plIn").value.trim().slice(0, 20);
-  if (a) climb = a; if (p) pull = p;
-  try { localStorage.setItem("cbc-climb", climb); localStorage.setItem("cbc-pull", pull); } catch (e) {}
-}
+
 let wasRunning = false;
 $("hp").onclick = () => { wasRunning = running; running = false; $("help").classList.remove("hide"); };
 $("hx").onclick = () => { $("help").classList.add("hide"); if (wasRunning){ running = true; last = performance.now(); requestAnimationFrame(loop); } };
-drawChips();
-reset(); draw();
+
+reset();
+applyUI();
+draw();
 </script>
 </body>
 </html>
